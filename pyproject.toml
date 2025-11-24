@@ -1,0 +1,65 @@
+[project]
+name = "mcp-executor"
+version = "0.1.0"
+description = "A powerful MCP server for stateful Python code execution, data analysis, and visualization."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "ozgureyilmaz" }
+]
+license = { text = "MIT" }
+keywords = ["mcp", "model-context-protocol", "code-execution", "executor", "python", "repl", "data-analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "matplotlib>=3.0.0",
+    "tiktoken>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+mcp-executor = "mcp_executor.server:main"
+
+[project.urls]
+Homepage = "https://github.com/ozgureyilmaz/mcp-executor"
+Documentation = "https://github.com/ozgureyilmaz/mcp-executor#readme"
+Repository = "https://github.com/ozgureyilmaz/mcp-executor"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+packages = ["src/mcp_executor"]
+
+[tool.hatchling.build.targets.wheel]
+packages = ["src/mcp_executor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
