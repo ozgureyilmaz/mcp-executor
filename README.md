@@ -30,7 +30,11 @@ uv pip install -e .
 ## Usage
 
 ### Running the Server
-The server communicates via `stdio`. To use it with an MCP client (like Claude Desktop), configure it as follows:
+
+The server supports two transport mechanisms:
+
+#### 1. stdio (Default)
+Communication via standard input/output. Best for local MCP clients like Claude Desktop.
 
 ```json
 {
@@ -43,6 +47,21 @@ The server communicates via `stdio`. To use it with an MCP client (like Claude D
   }
 }
 ```
+
+#### 2. SSE (Server-Sent Events)
+HTTP-based transport for remote/network-based access.
+
+```bash
+# Start the server with SSE transport
+mcp-executor --transport sse --host 0.0.0.0 --port 8000
+
+# Or using Python module directly
+python -m mcp_executor.server --transport sse --port 8000
+```
+
+The SSE server exposes:
+- `GET /sse` - SSE endpoint for server-to-client messages
+- `POST /messages` - Endpoint for client-to-server messages
 
 **Important**: Replace `/Users/yourusername/dev/mcp-executor` with your actual project path.
 
@@ -89,7 +108,3 @@ mcp-executor/
 ## License
 
 MIT License - See LICENSE file for details
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
